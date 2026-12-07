@@ -1,0 +1,29 @@
+.env
+data/
+certs/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Python virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# Keep the example configuration
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Gitleaks reports
+rapport-gitleaks.json
+rapport-propre.json
+
+# IDE
+.vscode/
+.idea/

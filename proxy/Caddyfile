@@ -1,0 +1,24 @@
+# TLS-terminating reverse proxy in front of the app (Caddy 2).
+# Local lab: create a trusted certificate with mkcert (see README), then `caddy run --config proxy/Caddyfile`.
+{
+	admin off
+}
+
+localhost, portal.lan {
+	tls ./certs/portal.pem ./certs/portal-key.pem {
+		protocols tls1.2 tls1.3
+	}
+	encode zstd gzip
+	request_body {
+		max_size 8MB
+	}
+	header {
+		-Server
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+	}
+	reverse_proxy 127.0.0.1:8000 {
+		# Always overwrite: the app trusts the LAST X-Forwarded-For entry, which must be written by this proxy.
+		header_up X-Forwarded-For {remote_host}
+		header_up -X-Real-IP
+	}
+}
