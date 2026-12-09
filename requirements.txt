@@ -6,3 +6,4 @@ PyJWT==2.15.0
 cryptography==50.0.1
 python-multipart==0.0.32
 email-validator==2.3.0
+pikepdf==10.18.4
